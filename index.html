@@ -174,6 +174,7 @@ nav .l{text-decoration:none;font-weight:500}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
 .card{display:flex;flex-direction:column;background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.card.has-link{border-color:var(--berry)}
 .card:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px light-dark(#9b2450,#000)}
 .art{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
 .art svg{width:44%}.art img{width:100%;height:100%;object-fit:cover}
@@ -214,7 +215,7 @@ nav .l{text-decoration:none;font-weight:500}
       <button class="chip" id="c-saved" data-c="saved" aria-pressed="false">Saved <span id="nsaved">(0)</span></button>
     </div>
     <div class="grid" id="grid"></div>
-    <p class="note" id="sample">Sample picks shown. Shop links go live as each find is added.</p>
+    <p class="note" id="sample">Picks with Amazon links appear first. Other picks are coming soon.</p>
     <p class="note" id="price-note" hidden></p>
   </div>
 </section>
@@ -359,6 +360,7 @@ footer .links a{font-weight:500;min-height:44px;display:inline-flex;align-items:
   const CATS = {serum:'Serum', lip:'Lip care', glass:'Glass skin', gift:'Gift set'};
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '';
+  const productLink = p => safeUrl(p.detailPageURL || p.link);
   const idOf = p => (p.title || p.name || p.asin || 'product').toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -414,7 +416,7 @@ footer .links a{font-weight:500;min-height:44px;display:inline-flex;align-items:
 
   const card = p => {
     const name = p.title || p.name || 'Product';
-    const link = safeUrl(p.detailPageURL || p.link);
+    const link = productLink(p);
     const apiImage = p.image?.large || p.image?.medium || '';
     const img = safeUrl(apiImage);
     const id = idOf(p), on = saved.has(id);
@@ -426,8 +428,8 @@ footer .links a{font-weight:500;min-height:44px;display:inline-flex;align-items:
     const btn = link
       ? `<a class="btn fill" href="${esc(link)}" target="_blank" rel="sponsored nofollow noopener">Shop on Amazon</a>`
       : `<span class="btn soon" aria-disabled="true">Link coming soon</span>`;
-    return `<article class="card">
-      <div class="art t-${esc(p.cat)}">${art}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}
+    return `<article class="card${link ? ' has-link' : ''}">
+      <div class="art t-${esc(p.cat)}">${art}${p.tag || link ? `<span class="tag">${esc(p.tag || 'Ready to shop')}</span>` : ''}
         <button class="heart" data-id="${esc(id)}" aria-pressed="${on}" aria-label="${on ? 'Remove from' : 'Save to'} saved picks: ${esc(name)}">${HEART}</button>
       </div>
       <div class="cbody">
@@ -444,7 +446,8 @@ footer .links a{font-weight:500;min-height:44px;display:inline-flex;align-items:
     const list = PRODUCTS.filter(p => filter === 'all' ? true
       : filter === 'valentine' ? p.valentine
       : filter === 'saved' ? saved.has(idOf(p))
-      : p.cat === filter);
+      : p.cat === filter)
+      .sort((a, b) => Number(Boolean(productLink(b))) - Number(Boolean(productLink(a))));
     grid.innerHTML = list.length ? list.map(card).join('')
       : `<p class="empty">${filter === 'saved' ? 'Tap the heart on any pick to save it here.' : 'New finds in this category are on the way.'}</p>`;
     chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.c === filter)));
@@ -453,7 +456,8 @@ footer .links a{font-weight:500;min-height:44px;display:inline-flex;align-items:
 
   const picksFor = a => PRODUCTS
     .map(p => ({p, s:(p.concern === a.concern ? 3 : 0) + (p.time === a.time || p.time === 'any' || a.time === 'any' ? 1 : 0) + (a.who === 'gift' && p.gift ? 2 : 0)}))
-    .sort((x, y) => y.s - x.s).slice(0, 3).map(x => x.p);
+    .sort((x, y) => Number(Boolean(productLink(y.p))) - Number(Boolean(productLink(x.p))) || y.s - x.s)
+    .slice(0, 3).map(x => x.p);
 
   const renderQuiz = () => {
     const step = quiz.step;
@@ -512,7 +516,6 @@ footer .links a{font-weight:500;min-height:44px;display:inline-flex;align-items:
   window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 
   loadProducts().finally(() => {
-    document.getElementById('sample').hidden = PRODUCTS.some(p => safeUrl(p.detailPageURL || p.link));
     renderShop();
     renderQuiz();
   });
