@@ -7,6 +7,7 @@
 <meta name="claude:search" content="A cozy, candlelit beauty affiliate website for NG Luxe Skin Finds with hand-picked luxury skincare and beauty products. Visitors take a three-tap glow quiz, save favourite picks to a wishlist, read a daily glow tip, follow a night-time skincare ritual and tap through to products on Amazon. Warm blush, berry and gold styling with an illustrated vanity scene, arched mirror and flickering candle. A link-in-bio shop, product storefront or skincare finder.">
 <meta name="description" content="Your cozy corner for luxury skincare: hand-picked serums, lip care, glass skin essentials and gift sets, with new finds every day.">
 <!-- Pinterest website claim: paste the <meta name="p:domain_verify" ...> tag Pinterest gives you on the line below -->
+<meta name="p:domain_verify" content="87e064d0273e991828cfd781a43e2405"/>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -188,6 +189,9 @@ nav .l{text-decoration:none;font-weight:500}
 .soon{background:transparent;color:var(--muted);border-color:var(--line);cursor:default}
 .soon:hover{transform:none;box-shadow:none}
 .note{font-size:13px;color:var(--muted);margin:16px 0 0}
+.price-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 8px}
+.price{font:500 20px/1 Fraunces,Georgia,serif;color:var(--ink)}
+.save-badge{border-radius:999px;background:var(--gold);color:#2a1117;font-size:12px;font-weight:700;padding:4px 8px}
 .empty{grid-column:1/-1;text-align:center;padding:40px 16px;color:var(--muted)}
 </style>
 <section class="band" id="shop" style="background:var(--rose)">
@@ -210,6 +214,7 @@ nav .l{text-decoration:none;font-weight:500}
     </div>
     <div class="grid" id="grid"></div>
     <p class="note" id="sample">Sample picks shown. Shop links go live as each find is added.</p>
+    <p class="note" id="price-note" hidden></p>
   </div>
 </section>
 
@@ -329,16 +334,8 @@ footer .links a{font-weight:500;min-height:44px;display:inline-flex;align-items:
        img:     optional image URL you're allowed to use (your own photo or Canva design)
   */
   const PINTEREST = 'https://www.pinterest.com/';
-  const PRODUCTS = [
-    {name:'Vitamin C brightening serum', brand:'', cat:'serum', concern:'glow', time:'am', gift:false, valentine:false, tag:'Top pick', note:'A glow-boosting morning serum for dull winter skin.', link:''},
-    {name:'Hyaluronic hydration serum', brand:'', cat:'serum', concern:'hydrate', time:'any', gift:false, valentine:false, note:'Plumping moisture that layers under any cream.', link:''},
-    {name:'Overnight lip mask', brand:'', cat:'lip', concern:'lips', time:'pm', gift:true, valentine:true, tag:"Valentine's", note:'Wake up to soft, smooth lips. The easiest gift there is.', link:''},
-    {name:'Lip oil trio', brand:'', cat:'lip', concern:'lips', time:'am', gift:true, valentine:true, note:'Glossy, tinted shine she will reach for every day.', link:''},
-    {name:'Hydrating glow essence', brand:'', cat:'glass', concern:'glass', time:'any', gift:false, valentine:false, note:'The watery first step behind that dewy glass skin look.', link:''},
-    {name:'Barrier repair moisturizer', brand:'', cat:'glass', concern:'hydrate', time:'pm', gift:false, valentine:false, note:'Rich, cushiony cream to seal everything in overnight.', link:''},
-    {name:'Luxury skincare gift set', brand:'', cat:'gift', concern:'glow', time:'any', gift:true, valentine:true, tag:'Gift', note:'Mini sizes of the cult favourites, beautifully boxed.', link:''},
-    {name:'Night repair cream', brand:'', cat:'glass', concern:'glass', time:'pm', gift:false, valentine:false, note:'A splurge-worthy night cream for the slow evening routine.', link:''}
-  ];
+  let PRODUCTS = [];
+
   const TIPS = [
     'Double cleanse at night: an oil or balm first, then a gentle cleanser.',
     'Apply serums on slightly damp skin so they sink in better.',
@@ -361,7 +358,7 @@ footer .links a{font-weight:500;min-height:44px;display:inline-flex;align-items:
   const CATS = {serum:'Serum', lip:'Lip care', glass:'Glass skin', gift:'Gift set'};
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '';
-  const idOf = p => p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const idOf = p => (p.title || p.name || p.asin || 'product').toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
@@ -373,6 +370,39 @@ footer .links a{font-weight:500;min-height:44px;display:inline-flex;align-items:
   };
   const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.4 3 5 6.3 5c2 0 3.2 1.1 3.7 2 .5-.9 1.7-2 3.7-2C17 5 18.7 8.4 17.2 11.4 15 15.6 12 20 12 20z" transform="translate(1.5 0)"/></svg>';
 
+  const loadProducts = async () => {
+    let catalog = [];
+    try {
+      const catalogResponse = await fetch('data/catalog.json', {cache:'no-store'});
+      if (catalogResponse.ok) catalog = await catalogResponse.json();
+    } catch (_) {}
+    if (!Array.isArray(catalog)) catalog = [];
+
+    try {
+      const productsResponse = await fetch('data/products.json', {cache:'no-store'});
+      if (productsResponse.ok) {
+        const generated = await productsResponse.json();
+        if (Array.isArray(generated) && generated.length) {
+          const valid = generated.filter(p => p && p.cat);
+          if (valid.length) {
+            PRODUCTS = valid;
+          }
+        }
+      }
+    } catch (_) {}
+    if (!PRODUCTS.length) PRODUCTS = catalog;
+
+    const freshDates = PRODUCTS.map(p => p.fetchedAt).filter(v => v && (Date.now() - new Date(v).getTime()) <= 24 * 60 * 60 * 1000);
+    const priceNote = document.getElementById('price-note');
+    if (freshDates.length) {
+      const newest = freshDates.map(v => new Date(v)).sort((a,b) => b-a)[0];
+      priceNote.hidden = false;
+      priceNote.textContent = `Price as of ${newest.toISOString().replace('T',' ').replace('.000Z',' UTC')}. Prices and availability are accurate as of the date/time indicated and are subject to change.`;
+    } else {
+      priceNote.hidden = true;
+    }
+  };
+
   let saved = new Set(load('ng-saved', []));
   let filter = 'all';
   let quiz = load('ng-quiz', {step:0, a:{}});
@@ -382,19 +412,28 @@ footer .links a{font-weight:500;min-height:44px;display:inline-flex;align-items:
   const chips = [...document.querySelectorAll('.chip')];
 
   const card = p => {
-    const link = safeUrl(p.link), img = safeUrl(p.img), id = idOf(p), on = saved.has(id);
-    const art = img ? `<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy">` : (GLYPH[p.cat] || GLYPH.serum);
+    const name = p.title || p.name || 'Product';
+    const link = safeUrl(p.detailPageURL || p.link);
+    const apiImage = p.image?.large || p.image?.medium || '';
+    const img = safeUrl(apiImage);
+    const id = idOf(p), on = saved.has(id);
+    const art = img ? `<img src="${esc(img)}" alt="${esc(name)}" loading="lazy">` : (GLYPH[p.cat] || GLYPH.serum);
+    const fresh = p.fetchedAt && (Date.now() - new Date(p.fetchedAt).getTime()) <= 24 * 60 * 60 * 1000;
+    const price = fresh && p.priceDisplay
+      ? `<div class="price-row"><span class="price">${esc(p.priceDisplay)}</span>${p.savingsPercent ? `<span class="save-badge">Save ${esc(p.savingsPercent)}%</span>` : ''}</div>`
+      : '';
     const btn = link
       ? `<a class="btn fill" href="${esc(link)}" target="_blank" rel="sponsored nofollow noopener">Shop on Amazon</a>`
       : `<span class="btn soon" aria-disabled="true">Link coming soon</span>`;
     return `<article class="card">
       <div class="art t-${esc(p.cat)}">${art}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}
-        <button class="heart" data-id="${esc(id)}" aria-pressed="${on}" aria-label="${on ? 'Remove from' : 'Save to'} saved picks: ${esc(p.name)}">${HEART}</button>
+        <button class="heart" data-id="${esc(id)}" aria-pressed="${on}" aria-label="${on ? 'Remove from' : 'Save to'} saved picks: ${esc(name)}">${HEART}</button>
       </div>
       <div class="cbody">
         <p class="cat">${esc(CATS[p.cat] || '')}${p.brand ? ' · ' + esc(p.brand) : ''}</p>
-        <h3>${esc(p.name)}</h3>
-        <p class="why">${esc(p.note)}</p>
+        <h3>${esc(name)}</h3>
+        ${price}
+        <p class="why">${esc(p.note || '')}</p>
         ${btn}
       </div>
     </article>`;
@@ -465,12 +504,17 @@ footer .links a{font-weight:500;min-height:44px;display:inline-flex;align-items:
   document.getElementById('tip').textContent = TIPS[doy % TIPS.length];
 
   document.querySelectorAll('[data-pin]').forEach(a => { a.href = PINTEREST; });
-  document.getElementById('sample').hidden = PRODUCTS.some(p => safeUrl(p.link));
   document.getElementById('yr').textContent = String(today.getFullYear());
 
   window.claude?.hot?.snapshot?.(() => ({filter, quiz}));
   const start = d => { if (d?.filter) filter = d.filter; if (d?.quiz) quiz = d.quiz; renderShop(); renderQuiz(); };
   window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+
+  loadProducts().finally(() => {
+    document.getElementById('sample').hidden = PRODUCTS.some(p => safeUrl(p.detailPageURL || p.link));
+    renderShop();
+    renderQuiz();
+  });
 }
 </script>
 </body>
