@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NG Luxe Skin Finds</title>
+<meta name="claude:search" content="A cozy, candlelit beauty affiliate website for NG Luxe Skin Finds with hand-picked luxury skincare and beauty products. Visitors take a three-tap glow quiz, save favourite picks to a wishlist, read a daily glow tip, follow a night-time skincare ritual and tap through to products on Amazon. Warm blush, berry and gold styling with an illustrated vanity scene, arched mirror and flickering candle. A link-in-bio shop, product storefront or skincare finder.">
+<meta name="description" content="Your cozy corner for luxury skincare: hand-picked serums, lip care, glass skin essentials and gift sets, with new finds every day.">
+<!-- Pinterest website claim: paste the <meta name="p:domain_verify" ...> tag Pinterest gives you on the line below -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdeee9,#1b0d10);--rose:light-dark(#f8d6d3,#2b1318);--card:light-dark(#fffaf8,#26121a);--ink:light-dark(#3b1420,#fbe6ea);--muted:light-dark(#835663,#d7aab6);--line:light-dark(#f0d0cc,#43212b);--berry:light-dark(#9b2450,#ff9ab8);--on:light-dark(#fff,#1b0d10);--gold:#d6a548;--night:#2a1117;--nightink:#fbe6ea}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,46px)}
+a{color:inherit}svg{max-width:100%;display:block}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px/1 Outfit,system-ui,sans-serif;text-decoration:none;border:2px solid var(--berry);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px var(--berry)}.btn.fill{background:var(--berry);color:var(--on)}.btn.line{background:transparent;color:var(--berry)}
+.lead{color:var(--muted);font-size:18px;max-width:38em;margin:10px 0 0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:8px;font:500 22px/1 Fraunces,Georgia,serif;text-decoration:none}
+.logo i{font-style:italic;color:var(--berry)}
+nav{display:flex;align-items:center;gap:22px}
+nav .l{text-decoration:none;font-weight:500}
+@media(max-width:760px){nav .l{display:none}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="NG Luxe Skin Finds home">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 6 4 9 11 11-7 2-10 5-11 11-1-6-4-9-11-11 7-2 10-5 11-11z" fill="var(--gold)"/></svg>
+      <span><i>NG</i> Luxe Skin Finds</span>
+    </a>
+    <nav>
+      <a class="l" href="#quiz">Glow quiz</a>
+      <a class="l" href="#shop">Shop</a>
+      <a class="l" href="#ritual">Night ritual</a>
+      <a class="l" href="#gifts">Gifts</a>
+      <a class="btn fill" data-pin href="https://www.pinterest.com/" target="_blank" rel="noopener">Follow</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 80% 30%,light-dark(#ffe3cf,#3a1a16) 0%,var(--rose) 55%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .sub{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;margin:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--berry)}
+.hero h1{font-size:clamp(40px,5.6vw,52px);margin-block:18px 14px}
+.hero h1 em{font-style:italic}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero svg{width:100%;max-height:470px}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 2.4s ease-in-out infinite}
+.glow{animation:glow 4s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.92,1.08) rotate(2deg)}}
+@keyframes glow{50%{opacity:.7}}
+@media(max-width:800px){.hgrid{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:320px}}
+</style>
+<section class="band hero" id="top">
+  <div class="wrap hgrid">
+    <div>
+      <p class="sub"><span class="dot"></span>New finds every single day</p>
+      <h1>Your cozy corner for <em>luxury skincare</em></h1>
+      <p class="lead">Light a candle, get comfy and find the serums, lip treats and glow-giving goodies that are actually worth the splurge.</p>
+      <div class="ctas">
+        <a class="btn fill" href="#quiz">Find my glow</a>
+        <a class="btn line" href="#shop">Browse the finds</a>
+      </div>
+    </div>
+    <svg viewBox="0 0 560 480" role="img" aria-label="Illustration of a cozy vanity at night with an arched mirror, a lit candle, a serum bottle, a cream jar and a lipstick">
+      <defs>
+        <radialGradient id="warm"><stop offset="0" stop-color="#ffd58a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="mir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1ec"/><stop offset="1" stop-color="#f1bfc4"/></linearGradient>
+        <linearGradient id="tab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a2ae"/><stop offset="1" stop-color="#c97487"/></linearGradient>
+        <linearGradient id="amb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6b884"/><stop offset="1" stop-color="#bf5f36"/></linearGradient>
+        <linearGradient id="gld" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0d08e"/><stop offset="1" stop-color="#a87424"/></linearGradient>
+        <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset="1" stop-color="#ffab3d"/></linearGradient>
+        <linearGradient id="lp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d23e6b"/><stop offset="1" stop-color="#7d1235"/></linearGradient>
+      </defs>
+      <circle class="glow" cx="440" cy="250" r="230" fill="url(#warm)"/>
+      <path d="M130 372V178a120 120 0 0 1 240 0v194z" fill="#d6a548"/>
+      <path d="M144 372V180a106 106 0 0 1 212 0v192z" fill="url(#mir)"/>
+      <path d="M180 120l60-30-90 200-10-40z" fill="#fff" opacity=".35"/>
+      <path d="M300 130l30-10-80 190-12-20z" fill="#fff" opacity=".22"/>
+      <rect x="0" y="366" width="560" height="114" fill="url(#tab)"/>
+      <rect x="0" y="366" width="560" height="8" fill="#f6c1c8"/>
+      <path d="M0 380c60-10 120 30 190 14s70 40 0 60H0z" fill="#fbe0e2" opacity=".75"/>
+      <ellipse cx="206" cy="372" rx="54" ry="7" fill="#5a1630" opacity=".2"/>
+      <ellipse cx="296" cy="374" rx="44" ry="7" fill="#5a1630" opacity=".2"/>
+      <ellipse cx="452" cy="374" rx="56" ry="8" fill="#5a1630" opacity=".2"/>
+      <rect x="160" y="320" width="92" height="50" rx="14" fill="#fdeef2"/>
+      <rect x="154" y="300" width="104" height="26" rx="10" fill="url(#gld)"/>
+      <rect x="172" y="330" width="10" height="32" rx="5" fill="#fff"/>
+      <rect x="282" y="196" width="30" height="50" rx="15" fill="#2c1220"/>
+      <rect x="276" y="240" width="42" height="26" rx="5" fill="url(#gld)"/>
+      <rect x="262" y="262" width="70" height="110" rx="18" fill="url(#amb)"/>
+      <rect x="273" y="273" width="11" height="86" rx="5.5" fill="#fff" opacity=".38"/>
+      <rect x="282" y="300" width="42" height="32" rx="5" fill="#fff8f2" opacity=".9"/>
+      <rect x="290" y="310" width="26" height="3" rx="1.5" fill="#9b2450"/>
+      <path d="M350 332v-26q0-8 8-11l14-5v42z" fill="url(#lp)"/>
+      <rect x="346" y="330" width="30" height="42" rx="4" fill="url(#gld)"/>
+      <rect x="406" y="292" width="94" height="80" rx="16" fill="#fff" opacity=".5"/>
+      <rect x="412" y="306" width="82" height="62" rx="12" fill="#fbe1d6"/>
+      <rect x="420" y="312" width="10" height="50" rx="5" fill="#fff" opacity=".7"/>
+      <rect x="451" y="288" width="3" height="20" fill="#3b1420"/>
+      <path class="flame" d="M452.5 248c-12 16-14 26-14 32a14 14 0 0 0 28 0c0-6-2-16-14-32z" fill="url(#fl)"/>
+      <g fill="#d6a548">
+        <path d="M90 120c2 12 7 17 19 19-12 2-17 7-19 19-2-12-7-17-19-19 12-2 17-7 19-19z"/>
+        <path d="M520 90c1.5 9 5 12.5 14 14-9 1.5-12.5 5-14 14-1.5-9-5-12.5-14-14 9-1.5 12.5-5 14-14z"/>
+        <path d="M60 300c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11z" opacity=".7"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<style>
+.strip{background:var(--gold);color:#2a1117;padding-block:18px}
+.sgrid{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px}
+.tip{display:flex;gap:12px;align-items:center;max-width:50em;margin:0;font-size:17px}
+.tip b{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:19px;white-space:nowrap}
+.count{display:inline-flex;align-items:center;gap:10px;background:#2a1117;color:#fbe6ea;border-radius:999px;padding:8px 18px;font-weight:600;text-decoration:none}
+.count span{font:500 22px/1 Fraunces,Georgia,serif;color:#ffd58a}
+</style>
+<section class="band strip">
+  <div class="wrap sgrid">
+    <p class="tip"><b>Glow tip of the day</b><span id="tip">Double cleanse at night: an oil or balm first, then a gentle cleanser.</span></p>
+    <a class="count" href="#gifts"><span id="days">–</span> days until Valentine's</a>
+  </div>
+</section>
+
+<style>
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,4vw,40px);margin-top:24px;box-shadow:0 30px 60px -40px light-dark(#9b2450,#000)}
+.prog{display:flex;gap:6px;margin-bottom:18px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.prog i.on{background:var(--berry)}
+.qcard h3{font-size:clamp(26px,3.4vw,34px);margin-bottom:18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.opt{min-height:64px;text-align:start;padding:14px 18px;border-radius:18px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 17px/1.3 Outfit,system-ui,sans-serif;cursor:pointer;transition:border-color .15s,transform .15s}
+.opt:hover{border-color:var(--berry);transform:translateY(-2px)}
+.opt small{display:block;color:var(--muted);font-size:14px;font-weight:400;margin-top:4px}
+.qfoot{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}
+.link{background:none;border:0;color:var(--berry);font:600 16px Outfit,system-ui,sans-serif;cursor:pointer;min-height:44px;padding:0 4px;text-decoration:underline}
+</style>
+<section class="band" id="quiz">
+  <div class="wrap">
+    <h2>Find your glow in three taps</h2>
+    <p class="lead">Tell me what your skin is craving and I'll pull your perfect picks from the shelf.</p>
+    <div class="qcard" id="qcard" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.shead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:20px}
+.disc{margin:0;color:var(--muted);font-size:14px;max-width:44em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 16px/1 Outfit,system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px light-dark(#9b2450,#000)}
+.art{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.art svg{width:44%}.art img{width:100%;height:100%;object-fit:cover}
+.t-serum{background:light-dark(#fde2cf,#3a1d14)}.t-lip{background:light-dark(#f9d1dc,#3d1222)}.t-glass{background:light-dark(#f1e2f8,#2a1a36)}.t-gift{background:light-dark(#f9dcc6,#3a2014)}
+.tag{position:absolute;top:12px;left:12px;background:var(--berry);color:var(--on);font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px}
+.heart{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);display:grid;place-items:center;cursor:pointer}
+.heart svg{width:22px}.heart path{fill:none;stroke:var(--berry);stroke-width:2}
+.heart[aria-pressed=true] path{fill:var(--berry)}
+.cbody{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
+.cat{font-size:14px;color:var(--muted);margin:0}
+.card h3{font-size:23px}
+.card p.why{margin:0 0 12px}
+.card .btn{margin-top:auto;width:100%}
+.soon{background:transparent;color:var(--muted);border-color:var(--line);cursor:default}
+.soon:hover{transform:none;box-shadow:none}
+.note{font-size:13px;color:var(--muted);margin:16px 0 0}
+.empty{grid-column:1/-1;text-align:center;padding:40px 16px;color:var(--muted)}
+</style>
+<section class="band" id="shop" style="background:var(--rose)">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2>Shop the finds</h2>
+        <p class="lead">Tap the heart to save your favourites for later.</p>
+      </div>
+      <p class="disc">Product links go to Amazon. As an Amazon Associate I earn from qualifying purchases, at no extra cost to you.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Filter picks">
+      <button class="chip" id="c-all" data-c="all" aria-pressed="true">All</button>
+      <button class="chip" id="c-serum" data-c="serum" aria-pressed="false">Serums</button>
+      <button class="chip" id="c-lip" data-c="lip" aria-pressed="false">Lip care</button>
+      <button class="chip" id="c-glass" data-c="glass" aria-pressed="false">Glass skin</button>
+      <button class="chip" id="c-gift" data-c="gift" aria-pressed="false">Gift sets</button>
+      <button class="chip" id="c-val" data-c="valentine" aria-pressed="false">Valentine's</button>
+      <button class="chip" id="c-saved" data-c="saved" aria-pressed="false">Saved <span id="nsaved">(0)</span></button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note" id="sample">Sample picks shown. Shop links go live as each find is added.</p>
+  </div>
+</section>
+
+<style>
+.ritual{background:var(--night);color:var(--nightink)}
+.ritual .lead{color:#d7aab6}
+.rsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:28px 0 0;padding:0;list-style:none}
+.rsteps li{background:#3a1820;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.rsteps svg{width:44px;height:44px}
+.rsteps b{font:500 24px/1.1 Fraunces,Georgia,serif}
+.rsteps p{margin:0;color:#e9c4cd;flex:1}
+.rsteps button{align-self:start;min-height:44px;background:none;border:0;padding:0;color:#ffd58a;font:600 16px Outfit,system-ui,sans-serif;cursor:pointer;text-decoration:underline}
+</style>
+<section class="band ritual" id="ritual">
+  <div class="wrap">
+    <h2>Tonight's cozy ritual</h2>
+    <p class="lead">Dim the lights, put the kettle on and give your skin twenty slow minutes. Here's the order that works.</p>
+    <ul class="rsteps">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#4a2029"/><path d="M14 28c4-8 16-8 20 0-4 6-16 6-20 0z" fill="#ffd58a"/></svg><b>Melt</b><p>Massage a cleansing balm over dry skin to lift the day away, then follow with a gentle cleanser.</p><button data-go="glass">See picks</button></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#4a2029"/><path d="M24 12c-6 8-7 12-7 15a7 7 0 0 0 14 0c0-3-1-7-7-15z" fill="#ffd58a"/></svg><b>Treat</b><p>Press in a serum while skin is still a little damp, so it drinks it in.</p><button data-go="serum">See picks</button></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#4a2029"/><rect x="13" y="20" width="22" height="14" rx="5" fill="#ffd58a"/><rect x="11" y="15" width="26" height="7" rx="3" fill="#f0d08e"/></svg><b>Seal</b><p>Wrap it all in a rich night cream and let it work while you sleep.</p><button data-go="glass">See picks</button></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#4a2029"/><path d="M12 25c4-6 8-6 12-3 4-3 8-3 12 3-4 6-20 6-24 0z" fill="#ffd58a"/></svg><b>Kiss</b><p>Finish with an overnight lip mask. Wake up with the softest lips.</p><button data-go="lip">See picks</button></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.val{background:var(--berry);color:var(--on)}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+.val h2{margin-bottom:12px}
+.val p{max-width:36em;margin:0 0 22px;font-size:18px}
+.big{font:500 clamp(56px,8vw,96px)/1 Fraunces,Georgia,serif;display:block}
+.val .btn{background:var(--on);color:var(--berry);border-color:var(--on)}
+.vside{text-align:center}
+@media(max-width:700px){.vgrid{grid-template-columns:minmax(0,1fr)}.vside{text-align:start}}
+</style>
+<section class="band val" id="gifts">
+  <div class="wrap vgrid">
+    <div>
+      <h2>Valentine's gifts she'll actually use</h2>
+      <p>Skip the wilted roses. Luxury lip care, skincare sets and little splurges that feel like a treat every single night.</p>
+      <button class="btn" id="go-val">See the gift picks</button>
+    </div>
+    <div class="vside"><span class="big" id="days2">–</span>days to get it right</div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;margin:24px 0 0;padding:0;list-style:none}
+.steps li{border-top:3px solid var(--berry);padding-top:14px}
+.steps b{display:block;font:500 24px/1.1 Fraunces,Georgia,serif;margin-bottom:6px}
+.steps span{color:var(--muted)}
+.follow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,4vw,36px);margin-top:40px}
+.follow h3{font-size:clamp(26px,3.4vw,34px)}
+.follow p{margin:6px 0 0;color:var(--muted)}
+</style>
+<section class="band" id="about">
+  <div class="wrap">
+    <h2>How I pick</h2>
+    <ul class="steps">
+      <li><b>Worth the splurge</b><span>Only luxury skincare and beauty I'd happily spend my own money on.</span></li>
+      <li><b>Loved by buyers</b><span>Strong ratings and lots of reviews before anything makes the shelf.</span></li>
+      <li><b>Straight to the product</b><span>Every pick links right to Amazon, so you can check the current price, reviews and delivery yourself.</span></li>
+    </ul>
+    <div class="follow">
+      <div>
+        <h3>Never miss a new find</h3>
+        <p>Fresh picks, routines and gift ideas land on Pinterest every day.</p>
+      </div>
+      <a class="btn fill" data-pin href="https://www.pinterest.com/" target="_blank" rel="noopener">Follow for daily finds</a>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--rose);padding-bottom:96px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px}
+footer p{margin:0 0 6px;max-width:44em;font-size:14px;color:var(--muted)}
+footer .logo{margin-bottom:10px}
+footer .links{display:flex;gap:18px;flex-wrap:wrap;align-items:start}
+footer .links a{font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+.dock{position:fixed;inset-inline:12px;bottom:12px;z-index:7;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--night);color:var(--nightink);border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 16px 40px -16px #000}
+.dock span{font-weight:500;font-size:15px}
+.dock .btn{min-height:44px;padding:0 18px;background:#ffd58a;color:#2a1117;border-color:#ffd58a}
+@media(max-width:700px){.dock{display:flex}}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <div class="logo"><span><i>NG</i> Luxe Skin Finds</span></div>
+      <p>As an Amazon Associate I earn from qualifying purchases.</p>
+      <p>No cookies or tracking here. Your saved picks stay on your own device. Product links open Amazon.com, which has its own privacy policy.</p>
+      <p>&copy; <span id="yr">2027</span> NG Luxe Skin Finds</p>
+    </div>
+    <div class="links">
+      <a data-pin href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a>
+      <a href="#quiz">Glow quiz</a>
+      <a href="#shop">Shop</a>
+      <a href="#ritual">Night ritual</a>
+    </div>
+  </div>
+</footer>
+<div class="dock" aria-label="Follow NG Luxe Skin Finds"><span>New finds daily</span><a class="btn" data-pin href="https://www.pinterest.com/" target="_blank" rel="noopener">Follow</a></div>
+
+<script>
+{
+  /* ===== EDIT HERE =====
+     PINTEREST: your Pinterest profile link.
+     PRODUCTS: one entry per pick.
+       cat:     serum | lip | glass | gift          (shop filter)
+       concern: glow | hydrate | lips | glass       (glow quiz match)
+       time:    am | pm | any                       (glow quiz match)
+       gift:    true if it makes a good gift
+       valentine: true to show under Valentine's
+       link:    your SiteStripe "Full link" from Amazon ("" shows "Link coming soon")
+       tag:     optional badge, e.g. "Top pick"
+       img:     optional image URL you're allowed to use (your own photo or Canva design)
+  */
+  const PINTEREST = 'https://www.pinterest.com/';
+  const PRODUCTS = [
+    {name:'Vitamin C brightening serum', brand:'', cat:'serum', concern:'glow', time:'am', gift:false, valentine:false, tag:'Top pick', note:'A glow-boosting morning serum for dull winter skin.', link:''},
+    {name:'Hyaluronic hydration serum', brand:'', cat:'serum', concern:'hydrate', time:'any', gift:false, valentine:false, note:'Plumping moisture that layers under any cream.', link:''},
+    {name:'Overnight lip mask', brand:'', cat:'lip', concern:'lips', time:'pm', gift:true, valentine:true, tag:"Valentine's", note:'Wake up to soft, smooth lips. The easiest gift there is.', link:''},
+    {name:'Lip oil trio', brand:'', cat:'lip', concern:'lips', time:'am', gift:true, valentine:true, note:'Glossy, tinted shine she will reach for every day.', link:''},
+    {name:'Hydrating glow essence', brand:'', cat:'glass', concern:'glass', time:'any', gift:false, valentine:false, note:'The watery first step behind that dewy glass skin look.', link:''},
+    {name:'Barrier repair moisturizer', brand:'', cat:'glass', concern:'hydrate', time:'pm', gift:false, valentine:false, note:'Rich, cushiony cream to seal everything in overnight.', link:''},
+    {name:'Luxury skincare gift set', brand:'', cat:'gift', concern:'glow', time:'any', gift:true, valentine:true, tag:'Gift', note:'Mini sizes of the cult favourites, beautifully boxed.', link:''},
+    {name:'Night repair cream', brand:'', cat:'glass', concern:'glass', time:'pm', gift:false, valentine:false, note:'A splurge-worthy night cream for the slow evening routine.', link:''}
+  ];
+  const TIPS = [
+    'Double cleanse at night: an oil or balm first, then a gentle cleanser.',
+    'Apply serums on slightly damp skin so they sink in better.',
+    'SPF every morning, even in winter. Future you says thank you.',
+    'Exfoliate once or twice a week, not every day.',
+    'Pat, don\'t rub: tap eye cream on with your ring finger.',
+    'Swap to a silk pillowcase for less friction on skin and hair.',
+    'Starting retinol? Two nights a week, then build up slowly.',
+    'Lip mask last, right before sleep, for the softest morning lips.',
+    'Layer thinnest to thickest: essence, serum, then cream.',
+    'Drink a glass of water with your night routine. Easy glow.'
+  ];
+  /* ===== END EDIT ===== */
+
+  const QUIZ = [
+    {k:'concern', q:'What is your skin craving most?', o:[['glow','Glow and brightness','Say bye to dull winter skin'],['hydrate','Deep hydration','Plump, bouncy, comfy skin'],['glass','That glass skin look','Dewy, smooth and luminous'],['lips','Soft, kissable lips','Hydrated, glossy, never flaky']]},
+    {k:'time', q:'When do you love your routine?', o:[['am','Slow mornings','Coffee, light and a fresh glow'],['pm','Cozy nights','Candles, quiet and a long ritual'],['any','Both, honestly','I\'m in it for every moment']]},
+    {k:'who', q:'Who are we shopping for?', o:[['me','Me, obviously','A little self-care treat'],['gift','A gift','Someone who deserves a glow-up']]}
+  ];
+  const CATS = {serum:'Serum', lip:'Lip care', glass:'Glass skin', gift:'Gift set'};
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '';
+  const idOf = p => p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+  const GLYPH = {
+    serum:'<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="106" rx="30" ry="5" fill="#000" opacity=".12"/><rect x="50" y="10" width="20" height="24" rx="10" fill="#2c1220"/><rect x="46" y="30" width="28" height="16" rx="3" fill="#d6a548"/><rect x="34" y="44" width="52" height="60" rx="12" fill="#d98b52"/><rect x="41" y="51" width="7" height="44" rx="3.5" fill="#fff" opacity=".4"/><rect x="52" y="66" width="26" height="18" rx="3" fill="#fff8f2"/></svg>',
+    lip:'<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="108" rx="24" ry="5" fill="#000" opacity=".12"/><path d="M48 58V30q0-8 8-11l16-6v45z" fill="#b3264f"/><rect x="44" y="56" width="32" height="50" rx="4" fill="#d6a548"/><rect x="49" y="62" width="5" height="38" rx="2.5" fill="#fff" opacity=".4"/></svg>',
+    glass:'<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="104" rx="40" ry="6" fill="#000" opacity=".12"/><rect x="20" y="44" width="80" height="20" rx="8" fill="#d6a548"/><rect x="24" y="60" width="72" height="42" rx="12" fill="#fdeef2"/><rect x="32" y="66" width="8" height="30" rx="4" fill="#fff"/><rect x="48" y="78" width="38" height="4" rx="2" fill="#d6a548"/></svg>',
+    gift:'<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="108" rx="40" ry="5" fill="#000" opacity=".12"/><rect x="24" y="52" width="72" height="54" rx="5" fill="#9b2450"/><rect x="20" y="40" width="80" height="18" rx="5" fill="#b33a66"/><rect x="54" y="40" width="12" height="66" fill="#d6a548"/><path d="M60 40c-8-18-28-20-27-8 1 6 13 9 27 8zM60 40c8-18 28-20 27-8-1 6-13 9-27 8z" fill="#d6a548"/></svg>'
+  };
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.4 3 5 6.3 5c2 0 3.2 1.1 3.7 2 .5-.9 1.7-2 3.7-2C17 5 18.7 8.4 17.2 11.4 15 15.6 12 20 12 20z" transform="translate(1.5 0)"/></svg>';
+
+  let saved = new Set(load('ng-saved', []));
+  let filter = 'all';
+  let quiz = load('ng-quiz', {step:0, a:{}});
+
+  const grid = document.getElementById('grid');
+  const qcard = document.getElementById('qcard');
+  const chips = [...document.querySelectorAll('.chip')];
+
+  const card = p => {
+    const link = safeUrl(p.link), img = safeUrl(p.img), id = idOf(p), on = saved.has(id);
+    const art = img ? `<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy">` : (GLYPH[p.cat] || GLYPH.serum);
+    const btn = link
+      ? `<a class="btn fill" href="${esc(link)}" target="_blank" rel="sponsored nofollow noopener">Shop on Amazon</a>`
+      : `<span class="btn soon" aria-disabled="true">Link coming soon</span>`;
+    return `<article class="card">
+      <div class="art t-${esc(p.cat)}">${art}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}
+        <button class="heart" data-id="${esc(id)}" aria-pressed="${on}" aria-label="${on ? 'Remove from' : 'Save to'} saved picks: ${esc(p.name)}">${HEART}</button>
+      </div>
+      <div class="cbody">
+        <p class="cat">${esc(CATS[p.cat] || '')}${p.brand ? ' · ' + esc(p.brand) : ''}</p>
+        <h3>${esc(p.name)}</h3>
+        <p class="why">${esc(p.note)}</p>
+        ${btn}
+      </div>
+    </article>`;
+  };
+
+  const renderShop = () => {
+    const list = PRODUCTS.filter(p => filter === 'all' ? true
+      : filter === 'valentine' ? p.valentine
+      : filter === 'saved' ? saved.has(idOf(p))
+      : p.cat === filter);
+    grid.innerHTML = list.length ? list.map(card).join('')
+      : `<p class="empty">${filter === 'saved' ? 'Tap the heart on any pick to save it here.' : 'New finds in this category are on the way.'}</p>`;
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.c === filter)));
+    document.getElementById('nsaved').textContent = `(${saved.size})`;
+  };
+
+  const picksFor = a => PRODUCTS
+    .map(p => ({p, s:(p.concern === a.concern ? 3 : 0) + (p.time === a.time || p.time === 'any' || a.time === 'any' ? 1 : 0) + (a.who === 'gift' && p.gift ? 2 : 0)}))
+    .sort((x, y) => y.s - x.s).slice(0, 3).map(x => x.p);
+
+  const renderQuiz = () => {
+    const step = quiz.step;
+    const bars = QUIZ.map((_, i) => `<i class="${i < step || step >= QUIZ.length ? 'on' : ''}"></i>`).join('');
+    if (step < QUIZ.length) {
+      const q = QUIZ[step];
+      qcard.innerHTML = `<div class="prog">${bars}</div><h3>${esc(q.q)}</h3>
+        <div class="opts">${q.o.map(([v, t, s]) => `<button class="opt" data-k="${q.k}" data-v="${v}">${esc(t)}<small>${esc(s)}</small></button>`).join('')}</div>
+        ${step ? '<div class="qfoot"><button class="link" id="qback">Back</button></div>' : ''}`;
+    } else {
+      const picks = picksFor(quiz.a);
+      qcard.innerHTML = `<div class="prog">${bars}</div><h3>Your glow picks are ready</h3>
+        <div class="grid">${picks.map(card).join('')}</div>
+        <div class="qfoot"><a class="btn fill" href="#shop">Keep browsing the shelf</a><button class="link" id="qagain">Retake the quiz</button></div>`;
+    }
+  };
+
+  qcard.addEventListener('click', e => {
+    const o = e.target.closest('.opt');
+    if (o) { quiz.a[o.dataset.k] = o.dataset.v; quiz.step++; }
+    else if (e.target.id === 'qback') quiz.step = Math.max(0, quiz.step - 1);
+    else if (e.target.id === 'qagain') quiz = {step:0, a:{}};
+    else return;
+    save('ng-quiz', quiz); renderQuiz();
+    if (quiz.step >= QUIZ.length || e.target.id === 'qagain') qcard.scrollIntoView({block:'nearest'});
+  });
+
+  document.addEventListener('click', e => {
+    const h = e.target.closest('.heart');
+    if (!h) return;
+    const id = h.dataset.id;
+    saved.has(id) ? saved.delete(id) : saved.add(id);
+    save('ng-saved', [...saved]);
+    renderShop(); renderQuiz();
+  });
+
+  chips.forEach(c => c.addEventListener('click', () => { filter = c.dataset.c; renderShop(); }));
+  const goShop = f => { filter = f; renderShop(); document.getElementById('shop').scrollIntoView(); };
+  document.getElementById('go-val').addEventListener('click', () => goShop('valentine'));
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => goShop(b.dataset.go)));
+
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let vd = new Date(today.getFullYear(), 1, 14);
+  if (vd < today) vd = new Date(today.getFullYear() + 1, 1, 14);
+  const days = Math.round((vd - today) / 86400000);
+  document.getElementById('days').textContent = String(days);
+  document.getElementById('days2').textContent = String(days);
+  const doy = Math.floor((today - new Date(today.getFullYear(), 0, 1)) / 86400000);
+  document.getElementById('tip').textContent = TIPS[doy % TIPS.length];
+
+  document.querySelectorAll('[data-pin]').forEach(a => { a.href = PINTEREST; });
+  document.getElementById('sample').hidden = PRODUCTS.some(p => safeUrl(p.link));
+  document.getElementById('yr').textContent = String(today.getFullYear());
+
+  window.claude?.hot?.snapshot?.(() => ({filter, quiz}));
+  const start = d => { if (d?.filter) filter = d.filter; if (d?.quiz) quiz = d.quiz; renderShop(); renderQuiz(); };
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
